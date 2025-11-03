@@ -1,6 +1,27 @@
 import tkinter as tk
 
 BACKGROUND = "#243642"
+total_words = 0
+#--------functions--------------
+#delete widgets let user type
+def start():
+    canvas.delete(title_label_window)
+    canvas.delete(text_label_window)
+    canvas.delete(start_btn_window)
+
+    #create text box to let user type
+    text_box_window = canvas.create_window(250,250,window=text_box)
+    words_label_window = canvas.create_window(350,450,window=words_label)
+
+def count_words(event=None):
+    global total_words
+    words = text_box.get(1.0,tk.END).strip().split()
+    total_words = len(words)
+    words_label.config(text=f"Words: {total_words}")
+
+
+
+
 
 #-----------GUI--------------------
 

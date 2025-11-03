@@ -34,12 +34,18 @@ def update_timer():
         elif elapsed >= 7:
             text_box.delete(1.0, tk.END)
             hide_timer_label()
-            messagebox.showinfo(title="Oops..", message="You Failed!")
-            last_type_time = None
+            retry = messagebox.showinfo(title="Oops..", message="You Failed! Do you want to restart?")
+            if retry:
+                restart_game()
 
-    window.after(1000,update_timer)
+    window.after(500, update_timer)  # Check twice per second for smooth countdown
 
-
+def restart_game():
+    global last_type_time, countdown_active
+    text_box.delete(1.0, tk.END)
+    hide_timer_label()
+    last_type_time = None
+    countdown_active = False
 
 
 

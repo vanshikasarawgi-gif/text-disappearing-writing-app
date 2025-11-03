@@ -1,0 +1,42 @@
+import tkinter as tk
+
+BACKGROUND = "#243642"
+
+#-----------GUI--------------------
+
+#window set up
+window = tk.Tk()
+window.config(padx=50,pady=50,bg=BACKGROUND)
+window.title("Disappearing Text Writing App")
+
+#canvas set up
+canvas = tk.Canvas(window,width=500,height=500,bg=BACKGROUND,highlightthickness=0)
+canvas.pack()
+
+title_label = tk.Label(text="The Text Disappearing Writing App",
+                       font=("Arial",30,"bold"),
+                       fg="white",
+                       wraplength=450,
+                       bg=BACKGROUND)
+title_label_window = canvas.create_window(250,150,window=title_label)
+
+text_label = tk.Label(text="Dont stop typing or all your progress will be gone!",
+                       font=("Arial",15),
+                       fg="white",
+                       bg=BACKGROUND)
+text_label_window = canvas.create_window(250,250,window=text_label)
+
+start_btn = tk.Button(text="Start Typing",
+                      font=("Arial",20,"bold"),
+                      fg="white",
+                      bg="#629584",
+                      command=start)
+start_btn_window = canvas.create_window(250,375, window=start_btn)
+
+text_box = tk.Text(width=70,height=20)
+
+
+
+
+
+window.mainloop()

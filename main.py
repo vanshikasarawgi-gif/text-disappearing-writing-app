@@ -37,6 +37,8 @@ def update_timer():
             retry = messagebox.showinfo(title="Oops..", message="You Failed! Do you want to restart?")
             if retry:
                 restart_game()
+            else:
+                window.destroy()  # close the Tkinter window completely
 
     window.after(500, update_timer)  # Check twice per second for smooth countdown
 

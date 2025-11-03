@@ -25,9 +25,16 @@ def update_timer():
     global last_type_time
     if last_type_time is not None:
         elapsed = time.time() - last_type_time
-        if elapsed>= 5: #5 sec of inactivity
-            text_box.delete(1.0,tk.END)
-            messagebox.showinfo(title="Oops..",message="You Failed!")
+        if elapsed>= 2 and elapsed <7:
+            #show timer after 2 sec of inactivity
+            time_left = 7 - int(elapsed)
+            if not countdown_active:
+                show_timer_label()
+            timer_label.config(text=f"⚠️ {time_left} seconds left!")
+        elif elapsed >= 7:
+            text_box.delete(1.0, tk.END)
+            hide_timer_label()
+            messagebox.showinfo(title="Oops..", message="You Failed!")
             last_type_time = None
 
     window.after(1000,update_timer)

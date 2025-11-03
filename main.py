@@ -18,6 +18,22 @@ def count_words(event=None):
     words = text_box.get(1.0,tk.END).strip().split()
     total_words = len(words)
     words_label.config(text=f"Words: {total_words}")
+    last_type_time = time.time()   #update last typing time
+
+#continuosuly check if 5 sec has passed
+def update_timer():
+    global last_type_time
+    if last_type_time is not None:
+        elapsed = time.time() - last_type_time
+        if elapsed>= 5: #5 sec of inactivity
+            text_box.delete(1.0,tk.END)
+            messagebox.showinfo(title="Oops..",message="You Failed!")
+            last_type_time = None
+
+    window.after(1000,update_timer)
+
+
+
 
 
 
